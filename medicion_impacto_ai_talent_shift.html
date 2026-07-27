@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medición de Impacto — AI Talent Shift | Egg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-beige-01:#f7f5f2;
+    --color-beige-02:#ece7e6;
+    --color-beige-03:#bbbab2;
+    --color-beige-04:#8d877c;
+    --color-black-base:#1b1b1b;
+    --color-grey-01:#d2d2d2;
+    --color-grey-02:#4c4b4b;
+    --color-grey-03:#353434;
+    --color-white:#ffffff;
+    --color-rose:#ff647c;
+
+    --color-bg:var(--color-beige-01);
+    --color-bg-panel:var(--color-beige-02);
+    --color-surface-dark:var(--color-black-base);
+    --color-text-primary:var(--color-black-base);
+    --color-text-secondary:var(--color-beige-04);
+    --color-text-on-dark:var(--color-beige-01);
+    --color-border:var(--color-grey-01);
+    --color-border-dark:var(--color-grey-02);
+
+    --font-primary:"Plus Jakarta Sans", system-ui, sans-serif;
+    --font-accent:"Space Grotesk", system-ui, sans-serif;
+
+    --gradient-accent: linear-gradient(6deg,#1b1b1b 14%,#ff647c 50%,#ffcd00 87%);
+    --gradient-divider-line: linear-gradient(90deg, rgb(141 135 124 / 0) 0%, rgb(141 135 124 / 0.4) 50%, rgb(141 135 124 / 0) 100%);
+
+    --radius-pill:999px;
+    --radius-card:30px;
+
+    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;
+    --space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+
+    --ease-out: cubic-bezier(0.16,1,0.3,1);
+    --transition-fast:180ms var(--ease-out);
+    --transition-base:520ms var(--ease-out);
+    --transition-reveal:820ms var(--ease-out);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--font-primary);
+    background:var(--color-bg);
+    color:var(--color-text-primary);
+    overflow:hidden;
+  }
+
+  .deck{position:relative;width:100vw;height:100vh;}
+
+  .slide{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    padding: var(--space-9) 100px var(--space-9);
+    opacity:0; visibility:hidden;
+    transform:translateY(24px);
+    transition:opacity var(--transition-reveal), transform var(--transition-reveal), visibility 0s linear var(--transition-reveal);
+    overflow-y:auto;
+  }
+  .slide.active{
+    opacity:1; visibility:visible; transform:translateY(0);
+    transition:opacity var(--transition-reveal), transform var(--transition-reveal);
+  }
+
+  .section-tag{
+    font-family:var(--font-accent);
+    font-size:16px; font-weight:500; letter-spacing:0.07em; text-transform:uppercase;
+    background:var(--gradient-accent);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom: var(--space-5);
+    display:inline-block;
+  }
+
+  h1{
+    font-family:var(--font-primary); font-weight:600;
+    font-size: clamp(34px, 4.2vw, 58px);
+    line-height:1.05; letter-spacing:-0.03em;
+    max-width: 900px;
+  }
+  h2{
+    font-family:var(--font-primary); font-weight:600;
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height:1.15; letter-spacing:-0.02em;
+    max-width: 860px;
+  }
+  h3{
+    font-family:var(--font-accent); font-weight:400; font-size:20px; line-height:1;
+  }
+  p.copy{
+    font-family:var(--font-primary); font-weight:400; font-size:18px; line-height:1.55;
+    letter-spacing:-0.02em; color:var(--color-text-secondary);
+    max-width:760px;
+  }
+
+  /* ---------- COVER ---------- */
+  #s1{justify-content:center;}
+  .cover-eyebrow{
+    font-family:var(--font-accent); font-size:12px; font-weight:600; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--color-text-secondary); margin-bottom:var(--space-4);
+  }
+  .cover-title{
+    background: linear-gradient(100deg, #1b1b1b 0%, #ff647c 25%, #ffcd00 50%, #ff647c 75%, #1b1b1b 100%);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: heroFlow 9s linear infinite;
+  }
+  @keyframes heroFlow{ 0%{background-position:0% 0;} 100%{background-position:300% 0;} }
+  .cover-sub{ margin-top:var(--space-5); }
+  .cover-divider{
+    margin-top:var(--space-8); height:1px; width:100%; max-width:900px;
+    background:var(--gradient-divider-line);
+  }
+  .cover-foot{
+    margin-top:var(--space-6); display:flex; gap:var(--space-8); flex-wrap:wrap;
+  }
+  .cover-foot .item .label{font-family:var(--font-accent); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-text-secondary);}
+  .cover-foot .item .val{font-family:var(--font-primary); font-weight:600; font-size:18px; margin-top:4px;}
+
+  /* ---------- FRENTES (comparativa) ---------- */
+  .frentes{
+    display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6);
+    margin-top:var(--space-7);
+  }
+  .frente-card{
+    background:var(--color-bg-panel); border-radius:var(--radius-card);
+    padding:var(--space-7); display:flex; flex-direction:column;
+  }
+  .frente-card.dark{ background:var(--color-black-base); color:var(--color-text-on-dark); }
+  .frente-num{
+    font-family:var(--font-accent); font-size:12px; font-weight:600; letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:var(--space-4); color:var(--color-rose);
+  }
+  .frente-card h3.frente-title{
+    font-family:var(--font-primary); font-weight:600; font-size:24px; line-height:1.2;
+    letter-spacing:-0.02em; margin-bottom:var(--space-3);
+  }
+  .frente-list{ margin-top:var(--space-5); display:flex; flex-direction:column; gap:0; }
+  .frente-item{
+    padding:16px 0; border-top:1px solid rgb(0 0 0 / 0.1);
+    display:flex; gap:var(--space-4); align-items:flex-start;
+  }
+  .frente-card.dark .frente-item{ border-top:1px solid rgb(255 255 255 / 0.14); }
+  .frente-item .ic{font-size:18px; line-height:1.3;}
+  .frente-item .txt .lbl{ font-weight:600; font-size:14px; }
+  .frente-card.dark .frente-item .txt .lbl{ color:var(--color-white); }
+
+  /* ---------- BULLETEADO POR INDICADOR ---------- */
+  .bullet-panel{
+    margin-top:var(--space-7); background:var(--color-bg-panel); border-radius:var(--radius-card);
+    padding:var(--space-7);
+  }
+  .bullet-panel .kicker{
+    font-family:var(--font-accent); font-size:11px; font-weight:600; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--color-rose); margin-bottom:var(--space-4);
+  }
+  ul.receive-list{ list-style:none; display:flex; flex-direction:column; gap:0; }
+  ul.receive-list li{
+    display:flex; gap:var(--space-4); align-items:flex-start;
+    padding:18px 0; border-top:1px solid rgb(0 0 0 / 0.1);
+  }
+  ul.receive-list li:first-child{ border-top:none; }
+  ul.receive-list li .check{
+    width:22px; height:22px; border-radius:50%; background:var(--color-black-base);
+    color:var(--color-white); flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-size:12px; margin-top:2px;
+  }
+  ul.receive-list li .txt .lbl{ font-weight:600; font-size:16px; margin-bottom:3px; }
+  ul.receive-list li .txt .desc{ font-size:14.5px; color:var(--color-text-secondary); line-height:1.5; }
+
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6); margin-top:var(--space-7); }
+
+  /* ---------- CIERRE ---------- */
+  #s7{ justify-content:center; }
+  .cierre-box{
+    background:var(--color-black-base); border-radius:var(--radius-card);
+    padding:var(--space-8); color:var(--color-text-on-dark); max-width:920px;
+  }
+  .cierre-box h2{ color:var(--color-white); }
+  .cierre-box p.copy{ color:var(--color-beige-03); margin-top:var(--space-5); }
+
+  /* ---------- NAV ---------- */
+  .nav-controls{
+    position:fixed; bottom:32px; left:100px; right:100px;
+    display:flex; align-items:center; justify-content:space-between; z-index:50;
+  }
+  .dots{ display:flex; gap:10px; }
+  .dot-nav{
+    width:8px; height:8px; border-radius:50%; background:var(--color-border);
+    cursor:pointer; transition:all var(--transition-fast);
+  }
+  .dot-nav.active{ width:24px; border-radius:var(--radius-pill); background:var(--color-black-base); }
+  .nav-btns{ display:flex; gap:10px; }
+  .nav-btn{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--color-border);
+    background:var(--color-white); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background var(--transition-fast);
+  }
+  .nav-btn:hover{ background:var(--color-bg-panel); }
+  .nav-btn svg{ width:18px; height:18px; }
+  .slide-idx{ font-family:var(--font-accent); font-size:13px; color:var(--color-text-secondary); }
+
+  @media (max-width:900px){
+    .slide{ padding:var(--space-7) 24px; }
+    .frentes{ grid-template-columns:1fr; }
+    .two-col{ grid-template-columns:1fr; }
+    .nav-controls{ left:24px; right:24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- SLIDE 1 — COVER -->
+  <section class="slide active" id="s1">
+    <div class="cover-eyebrow">Egg · AI Talent Shift</div>
+    <h1 class="cover-title">Medición de Impacto<br>y Analítica</h1>
+    <p class="copy cover-sub">Qué te reportamos nosotros al cierre de cada sesión, y qué te recomendamos monitorear puertas adentro para medir la adopción real del programa.</p>
+    <div class="cover-divider"></div>
+    <div class="cover-foot">
+      <div class="item"><div class="label">Frente 1</div><div class="val">Analítica de sesión (Egg)</div></div>
+      <div class="item"><div class="label">Frente 2</div><div class="val">Adopción &amp; ROI (ustedes)</div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — LOS DOS FRENTES -->
+  <section class="slide" id="s2">
+    <span class="section-tag">Cómo medimos el programa</span>
+    <h2>Dos frentes complementarios de medición</h2>
+    <p class="copy" style="margin-top:16px;">Nosotros medimos el comportamiento dentro de cada encuentro. Ustedes están mejor posicionados para medir el impacto en la operación diaria.</p>
+    <div class="frentes">
+      <div class="frente-card dark">
+        <div class="frente-num">Egg reporta</div>
+        <h3 class="frente-title">Analítica de sesión</h3>
+        <div class="frente-list">
+          <div class="frente-item"><span class="ic">⏱️</span><div class="txt"><div class="lbl">Participación operativa</div></div></div>
+          <div class="frente-item"><span class="ic">🧠</span><div class="txt"><div class="lbl">Dinámica y sinergia de equipo</div></div></div>
+          <div class="frente-item"><span class="ic">👤</span><div class="txt"><div class="lbl">Mapeo de talento y Champions</div></div></div>
+        </div>
+      </div>
+      <div class="frente-card">
+        <div class="frente-num">Ustedes miden</div>
+        <h3 class="frente-title">Adopción y ROI interno</h3>
+        <div class="frente-list">
+          <div class="frente-item"><span class="ic">🚀</span><div class="txt"><div class="lbl">Adopción tecnológica</div></div></div>
+          <div class="frente-item"><span class="ic">📈</span><div class="txt"><div class="lbl">Eficiencia operativa</div></div></div>
+          <div class="frente-item"><span class="ic">🌱</span><div class="txt"><div class="lbl">Efecto multiplicador</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — PARTICIPACIÓN + DINÁMICA -->
+  <section class="slide" id="s3">
+    <span class="section-tag">Frente 1 · Egg reporta</span>
+    <h2>Participación operativa y dinámica de equipo</h2>
+    <div class="two-col">
+      <div class="bullet-panel">
+        <div class="kicker">⏱️ Participación operativa — qué recibís</div>
+        <ul class="receive-list">
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Asistencia</div><div class="desc">Quién estuvo presente en cada módulo.</div></div></li>
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Tiempo real en la llamada</div><div class="desc">Minutos efectivos de conexión de cada participante.</div></div></li>
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Niveles de interacción</div><div class="desc">Tiempo de uso de audio y video encendido durante la sesión.</div></div></li>
+        </ul>
+      </div>
+      <div class="bullet-panel">
+        <div class="kicker">🧠 Dinámica y sinergia — qué recibís</div>
+        <ul class="receive-list">
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Sync Index</div><div class="desc">Nivel de alineación del equipo con los objetivos del encuentro.</div></div></li>
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Índice Gini</div><div class="desc">Equidad de la participación — valida si la alineación es real o si una sola persona monopolizó la charla.</div></div></li>
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Síntesis ejecutiva</div><div class="desc">Resumen cualitativo de la dinámica grupal y sus hitos.</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — MAPEO DE TALENTO / CHAMPIONS -->
+  <section class="slide" id="s4">
+    <span class="section-tag">Frente 1 · Egg reporta</span>
+    <h2>Mapeo de talento y detección de Champions</h2>
+    <div class="bullet-panel">
+      <div class="kicker">👤 Mapeo de talento — qué recibís</div>
+      <ul class="receive-list">
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Matriz de estatus</div><div class="desc">Clasificación de cada participante como Champion, En proceso o En riesgo.</div></div></li>
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Detección de Champions</div><div class="desc">Identificación de perfiles de alto rendimiento según su Agencia, Capability e Impacto.</div></div></li>
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Estilo del Champion</div><div class="desc">Cómo influye cada uno: Propuesta (aporta una idea), Pregunta (cuestiona de forma constructiva) o Validación (consolida al grupo).</div></div></li>
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Perfil comunicacional</div><div class="desc">Breve análisis del lenguaje, tono y estilo de cada persona al comunicarse.</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — ADOPCIÓN & EFICIENCIA -->
+  <section class="slide" id="s5">
+    <span class="section-tag">Frente 2 · Recomendamos que midan</span>
+    <h2>Adopción tecnológica y eficiencia operativa</h2>
+    <div class="two-col">
+      <div class="bullet-panel">
+        <div class="kicker">🚀 Adopción tecnológica — qué medir</div>
+        <ul class="receive-list">
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">% de colaboradores usando IA activamente</div><div class="desc">Sobre el total del equipo capacitado.</div></div></li>
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Prompts o casos de uso integrados</div><div class="desc">Cantidad ya incorporada a los procesos del área.</div></div></li>
+        </ul>
+      </div>
+      <div class="bullet-panel">
+        <div class="kicker">📈 Eficiencia operativa — qué medir</div>
+        <ul class="receive-list">
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Horas ahorradas</div><div class="desc">Estimación en tareas repetitivas.</div></div></li>
+          <li><span class="check">✓</span><div class="txt"><div class="lbl">Aceleración de tiempos de entrega</div><div class="desc">Reducción en los lead times del equipo.</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — EFECTO MULTIPLICADOR -->
+  <section class="slide" id="s6">
+    <span class="section-tag">Frente 2 · Recomendamos que midan</span>
+    <h2>Efecto multiplicador de los Champions</h2>
+    <div class="bullet-panel">
+      <div class="kicker">🌱 Efecto multiplicador — qué medir</div>
+      <ul class="receive-list">
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Iniciativas lideradas por Champions</div><div class="desc">Proyectos o propuestas nuevas que nacen de los perfiles detectados en las sesiones.</div></div></li>
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Réplicas internas</div><div class="desc">Casos de uso que un Champion lleva a otros equipos.</div></div></li>
+        <li><span class="check">✓</span><div class="txt"><div class="lbl">Mentorías internas</div><div class="desc">Acompañamiento que un Champion brinda a otros colaboradores.</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — CIERRE -->
+  <section class="slide" id="s7">
+    <div class="cierre-box">
+      <span class="section-tag">Nuestro diferencial</span>
+      <h2>No solo capacitamos a tu equipo</h2>
+      <p class="copy">Te damos la radiografía exacta de quiénes están liderando el cambio, cómo se comunican y qué nivel de madurez tienen para adoptar la Inteligencia Artificial — para que ustedes puedan enfocar el seguimiento donde más impacto genera.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-controls">
+  <div class="nav-btns">
+    <button class="nav-btn" onclick="go(-1)" aria-label="Anterior">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="nav-btn" onclick="go(1)" aria-label="Siguiente">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="slide-idx" id="idx">01 / 07</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot-nav' + (i === 0 ? ' active' : '');
+    d.onclick = () => { current = i; render(); };
+    dotsEl.appendChild(d);
+  });
+
+  function render(){
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.querySelectorAll('.dot-nav').forEach((d, i) => d.classList.toggle('active', i === current));
+    document.getElementById('idx').textContent = String(current+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  }
+
+  function go(dir){
+    current = Math.min(total - 1, Math.max(0, current + dir));
+    render();
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  render();
+</script>
+
+</body>
+</html>
